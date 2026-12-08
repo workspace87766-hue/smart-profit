@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; img-src 'self' data: blob:">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            var __t = localStorage.getItem('smart_profit_theme');
+            var __d = __t ? __t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.classList.toggle('dark', !!__d);
+        } catch (e) {}
+    </script>
+    <title>حاسبة الأرباح والتسعير الذكية PRO | المنظومة المالية للتجار</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            overflow-x: hidden;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #4f46e5;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.15);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-panel {
+            animation: fadeSlide 0.2s ease-out;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #printReportArea {
+                display: block !important;
+                padding: 0 !important;
+            }
+            #printReportArea, #printReportArea * {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col pb-24 sm:pb-10 selection:bg-indigo-600 selection:text-white">
+
+    <!-- 1. الشريط العلوي التنفيذي -->
+    <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/20 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-sm sm:text-base font-black text-slate-900 dark:text-white truncate">المساعد المالي الذكي</h1>
+                        <span class="px-1.5 py-0.5 text-[10px] font-black rounded bg-gradient-to-r from-amber-500 to-orange-500 text-white shrink-0">PRO</span>
+                    </div>
+                    <div class="flex items-center gap-1 mt-0.5">
+                        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        </svg>
+                        <input type="text" id="storeNameInput" maxlength="100" autocomplete="off" placeholder="اكتب اسم متجرك أو مشروعك هنا..."
+                            class="w-full bg-transparent text-xs font-bold text-indigo-600 dark:text-indigo-400 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none truncate">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <select id="currencySelect" aria-label="اختر العملة"
+                    class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold text-slate-700 dark:text-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="د.ج" selected>د.ج (DZD)</option>
+                    <option value="ر.س">ر.س (SAR)</option>
+                    <option value="د.إ">د.إ (AED)</option>
+                    <option value="$">$ (USD)</option>
+                    <option value="€">€ (EUR)</option>
+                </select>
+
+                <button type="button" id="openReportBtn" title="تقرير مالي PDF" aria-label="تقرير مالي PDF"
+                    class="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </button>
+
+                <button type="button" id="openResetModalBtn" title="مسح وتفريغ كافة الحقول" aria-label="مسح كافة البيانات"
+                    class="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                </button>
+
+                <button type="button" id="themeToggleBtn" aria-label="تبديل المظهر"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                    <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التبويبات العلوي -->
+        <div class="hidden sm:block border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50">
+            <div class="max-w-6xl mx-auto px-6 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button type="button" data-tab="calculator" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition whitespace-nowrap">
+                        1. التسعير الذكي و COD
+                    </button>
+                    <button type="button" data-tab="offers" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition whitespace-nowrap">
+                        2. الحزم والخصم والأهداف
+                    </button>
+                    <button type="button" data-tab="cashflow" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition whitespace-nowrap">
+                        3. السيولة والمتابعة اليومية
+                    </button>
+                    <button type="button" data-tab="portfolio" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition whitespace-nowrap">
+                        4. محفظة المنتجات
+                    </button>
+                    <button type="button" data-tab="allocator" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition whitespace-nowrap">
+                        5. موزع الأرباح
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="loadSampleBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 transition">
+                        جرّب بمثال واقعي
+                    </button>
+                    <button type="button" id="exportBackupBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-extrabold text-slate-700 dark:text-slate-200 transition">
+                        نسخة احتياطية
+                    </button>
+                    <button type="button" id="importBackupBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-extrabold text-slate-700 dark:text-slate-200 transition">
+                        استرجاع
+                    </button>
+                    <input type="file" id="backupFile" accept="application/json,.json" class="hidden">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- منطقة الإشعارات السريعة -->
+    <div id="toastContainer" role="status" aria-live="polite" class="no-print fixed top-16 left-4 right-4 sm:right-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 2. المحتوى الرئيسي -->
+    <main class="no-print flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5 space-y-4">
+
+        <!-- شريط التوجيه السريع (يظهر في الموبايل أزرار المثال والنسخ أيضاً) -->
+        <section class="rounded-2xl border border-indigo-100 dark:border-indigo-900/70 bg-gradient-to-l from-indigo-50/90 to-slate-50 dark:from-indigo-950/40 dark:to-slate-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+                <h2 class="text-xs sm:text-sm font-black text-indigo-950 dark:text-indigo-100">اتخذ قرار التسعير والتوسع بالأرقام الحقيقية</h2>
+                <p class="text-[11px] text-slate-600 dark:text-slate-400">تُحسب النتائج لحظياً وتُحفظ محلياً على جهازك فقط. اختر الوضع السريع للتسعير الفوري أو وضع PRO للتجارة الإلكترونية.</p>
+            </div>
+            <div class="flex sm:hidden items-center gap-1.5">
+                <button type="button" id="loadSampleBtnMobile" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">مثال واقعي</button>
+                <button type="button" id="exportBackupBtnMobile" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">حفظ نسخة</button>
+                <button type="button" id="importBackupBtnMobile" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استرجاع</button>
+            </div>
+        </section>
+
+        <!-- شريط مؤشرات الأداء الفورية -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">صافي الربح الحقيقي</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                </div>
+                <div id="kpiNetProfit" class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white mt-1 truncate">0 د.ج</div>
+                <div id="kpiNetProfitSub" class="text-[11px] font-semibold text-slate-400 mt-0.5">أدخل البيانات للبدء</div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">ربح المساهمة للقطعة</span>
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                </div>
+                <div id="kpiUnitProfit" class="text-lg sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1 truncate">0 د.ج</div>
+                <div id="kpiMarginPct" class="text-[11px] font-semibold text-slate-400 mt-0.5">هامش الربح: 0%</div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">نقطة التعادل</span>
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                </div>
+                <div id="kpiBreakEven" class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white mt-1 truncate">0 طلبية</div>
+                <div class="text-[11px] font-semibold text-slate-400 mt-0.5">لتغطية المصاريف الثابتة</div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">تكلفة التسويق والروتور</span>
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                </div>
+                <div id="kpiHiddenLoss" class="text-lg sm:text-2xl font-black text-rose-600 dark:text-rose-400 mt-1 truncate">0 د.ج</div>
+                <div id="kpiDeliveredCount" class="text-[11px] font-semibold text-slate-400 mt-0.5">المستلمة: 0 من 0</div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- التبويب 1: الحاسبة الذكية (وضع سريع / وضع PRO COD)     -->
+        <!-- ===================================================== -->
+        <section id="tab-calculator" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 space-y-4">
+                <!-- محوّل الوضع: سريع vs متقدم -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-2 border border-slate-200/80 dark:border-slate-800 flex items-center gap-2">
+                    <button type="button" id="modeQuickBtn" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition text-slate-600 dark:text-slate-300">
+                        الوضع السريع (تسعير فوري)
+                    </button>
+                    <button type="button" id="modeProBtn" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm">
+                        وضع التجارة الإلكترونية (COD PRO)
+                    </button>
+                </div>
+
+                <!-- بطاقة البيانات الأساسية -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-indigo-600"></span>
+                            <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">1. بيانات المنتج والتكاليف</h2>
+                        </div>
+                        <button type="button" id="clearMainCalcBtn" class="text-xs font-bold text-rose-600 hover:underline">
+                            تفريغ الحقول
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="prodName" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">اسم المنتج أو الخدمة</label>
+                        <input type="text" id="prodName" maxlength="100" autocomplete="off" placeholder="مثال: ساعة ذكية / طقم ملابس..."
+                            class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="buyCost" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">تكلفة الشراء أو التصنيع للقطعة</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="buyCost" autocomplete="off" min="0" placeholder="مثال: 1200"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                <span class="curr-label absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">د.ج</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="packCost" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">التغليف والتجهيز للقطعة</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="packCost" autocomplete="off" min="0" placeholder="مثال: 150"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                <span class="curr-label absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">د.ج</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="fixedCost" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">المصاريف الثابتة الشهرية (كراء، أنترنت...)</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="fixedCost" autocomplete="off" min="0" placeholder="مثال: 20000"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                <span class="curr-label absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">د.ج</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="quantityBasis" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">أساس إدخال الكمية المتوقعة</label>
+                            <select id="quantityBasis" class="w-full mb-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="incoming">الطلبيات الواردة قبل التأكيد</option>
+                                <option value="confirmed">الطلبيات المؤكدة بعد الاتصال</option>
+                            </select>
+                            <label for="expectedQty" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">العدد الشهري حسب الاختيار أعلاه</label>
+                            <div class="relative">
+                                <input type="number" inputmode="numeric" id="expectedQty" autocomplete="off" min="0" step="1" placeholder="مثال: 150"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">طلبية</span>
+                            </div>
+                            <p id="quantityBasisHint" class="mt-1.5 text-[10px] leading-5 text-indigo-600 dark:text-indigo-300">سيحوّل النظام الوارد إلى مؤكد وفق نسبة التأكيد.</p>
+                        </div>
+                    </div>
+
+                    <!-- سعر البيع -->
+                    <div class="pt-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <label for="sellPrice" class="text-xs font-extrabold text-slate-700 dark:text-slate-300">سعر البيع للزبون</label>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" data-margin="25" class="suggest-margin-btn px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 transition">هامش 25%</button>
+                                <button type="button" data-margin="40" class="suggest-margin-btn px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 transition">هامش 40%</button>
+                                <button type="button" data-margin="60" class="suggest-margin-btn px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 text-[11px] font-extrabold text-amber-600 dark:text-amber-400 transition">هامش 60%</button>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="decimal" id="sellPrice" autocomplete="off" min="0" placeholder="أدخل سعر البيع أو اضغط على أزرار الهامش المقترح..."
+                                class="w-full bg-indigo-50/50 dark:bg-indigo-950/30 border-2 border-indigo-200 dark:border-indigo-800 rounded-2xl px-4 py-3 text-base font-black text-indigo-950 dark:text-indigo-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            <span class="curr-label absolute left-4 top-1/2 -translate-y-1/2 text-xs font-extrabold text-indigo-600 dark:text-indigo-400">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة إعدادات التجارة الإلكترونية COD PRO -->
+                <div id="codProCard" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-amber-500"></span>
+                            <div>
+                                <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">2. متغيرات الدفع عند الاستلام (COD)</h2>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">تحسب الإعلان على الوارد، والتأكيد حسب طريقة المحاسبة، والتسليم والروتور والعمولة</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 text-[10px] font-black">COD PRO</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="adsCpaCost" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">تكلفة الإعلان للطلبية (CPA)</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="adsCpaCost" autocomplete="off" min="0" placeholder="مثال: 250"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="curr-label absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">د.ج</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="deliveryRatePct" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">نسبة التسليم من الطلبيات المؤكدة (%)</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="deliveryRatePct" autocomplete="off" min="0" max="100" placeholder="مثال: 75"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="retourFee" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">رسوم الروتور للراجعة</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="retourFee" autocomplete="off" min="0" placeholder="مثال: 300"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="curr-label absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">د.ج</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div>
+                            <label for="confirmCost" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">تكلفة تأكيد الطلبية (Call Center)</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="confirmCost" autocomplete="off" min="0" placeholder="مثال: 80"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="curr-label absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">د.ج</span>
+                            </div>
+                            <select id="confirmCostBasis" class="w-full mt-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                                <option value="attempt">التكلفة لكل طلب أُرسلت له محاولة اتصال</option>
+                                <option value="confirmed">التكلفة لكل طلب تم تأكيده</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="codFeePct" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">عمولة التحصيل / الدفع (%)</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="codFeePct" autocomplete="off" min="0" max="50" placeholder="مثال: 1.5"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="confirmRatePct" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">نسبة تأكيد الطلبات الواردة (%)</label>
+                            <div class="relative">
+                                <input type="number" step="any" inputmode="decimal" id="confirmRatePct" autocomplete="off" min="0" max="100" placeholder="مثال: 85"
+                                    class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- عمود المستشار المالي -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </span>
+                            <span>تشخيص المستشار المالي</span>
+                        </h3>
+                        <span id="healthBadge" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500">بانتظار الإدخال</span>
+                    </div>
+
+                    <p id="advisorMessage" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800">
+                        ابدأ بإدخال تكلفة الشراء وسعر البيع ليقوم النظام بتحليل ربحية منتجك واقتراح السعر الآمن والمثالي فوراً.
+                    </p>
+
+                    <!-- بطاقة أقصى CPA مسموحة -->
+                    <div class="rounded-2xl p-3.5 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">أقصى تكلفة إعلان للطلب (Max CPA)</span>
+                            <span id="insMaxCpaNote" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">أدخل التكلفة والسعر لحسابها.</span>
+                        </div>
+                        <div id="insMaxCpa" class="text-lg font-black shrink-0">—</div>
+                    </div>
+
+                    <div class="space-y-2 text-xs sm:text-sm pt-1">
+                        <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-800">
+                            <span class="text-slate-500 dark:text-slate-400 font-semibold">التكلفة المباشرة للقطعة:</span>
+                            <span id="detailVarCost" class="font-extrabold text-slate-800 dark:text-slate-200">0 د.ج</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-800">
+                            <span class="text-slate-500 dark:text-slate-400 font-semibold">التكلفة الحقيقية للقطعة (شاملة الإعلان والروتور):</span>
+                            <span id="detailRealUnitCost" class="font-extrabold text-amber-600 dark:text-amber-400">0 د.ج</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-800">
+                            <span class="text-slate-500 dark:text-slate-400 font-semibold">السعر الأدنى الآمن (بدون خسارة):</span>
+                            <span id="detailMinSafePrice" class="font-extrabold text-slate-800 dark:text-slate-200">0 د.ج</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-slate-800">
+                            <span class="text-slate-500 dark:text-slate-400 font-semibold">السعر المثالي المقترح (+35% ربح):</span>
+                            <span id="detailIdealPrice" class="font-extrabold text-emerald-600 dark:text-emerald-400">0 د.ج</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1.5">
+                            <span class="text-slate-500 dark:text-slate-400 font-semibold">إجمالي المبيعات المحصّلة شهرياً:</span>
+                            <span id="detailTotalRevenue" class="font-black text-indigo-600 dark:text-indigo-400">0 د.ج</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 space-y-2">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-500">
+                            <span>توزيع الإيرادات (تكاليف vs صافي ربح)</span>
+                            <span id="barRatioText">0% ربح</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+                            <div id="barCostSegment" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+                            <div id="barProfitSegment" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="saveToPortfolioBtn"
+                        class="w-full bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>حفظ المنتج في محفظة المتجر</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- التبويب 2: حاسبة الحزم (Bundles) + الخصم + الأهداف    -->
+        <!-- ===================================================== -->
+        <section id="tab-offers" class="tab-panel hidden space-y-5">
+            <!-- حاسبة الحزم والبيع المزدوج (Upsell & Free Shipping) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">مُحاكي عروض الحزم والتوصيل المجاني (Bundles & Upsell)</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">قارن ربحك عند بيع قطعة واحدة مقابل عرض قطعتين بتخفيض أو توصيل مجاني</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-black">ميزة رفع الأرباح</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div>
+                        <label for="bundle2Price" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">سعر عرض القطعتين معاً</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="decimal" id="bundle2Price" min="0" placeholder="تلقائي: ضعف السعر - 10%"
+                                class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="curr-label absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">د.ج</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="shippingCostAbsorbed" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">تكلفة التوصيل التي تتحملها في العرض</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="decimal" id="shippingCostAbsorbed" min="0" placeholder="مثال: 600 (أو 0 إن كان مدفوعاً)"
+                                class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="curr-label absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">د.ج</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="bundleConversionPct" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">نسبة الزبائن الذين يختارون قطعتين (%)</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="decimal" id="bundleConversionPct" min="0" max="100" placeholder="مثال: 30"
+                                class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[11px] font-bold text-slate-500 block">ربح طلبية القطعة الواحدة</span>
+                        <span id="bundle1Profit" class="text-lg font-black text-slate-900 dark:text-white mt-1 block">0 د.ج</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+                        <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 block">ربح طلبية القطعتين (العرض)</span>
+                        <span id="bundle2Profit" class="text-lg font-black text-indigo-600 dark:text-indigo-400 mt-1 block">0 د.ج</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                        <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 block">الربح الشهري الإضافي المتوقع</span>
+                        <span id="bundleExtraMonthly" class="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-1 block">0 د.ج</span>
+                    </div>
+                </div>
+                <p id="bundleVerdict" class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+                    أدخل سعر البيع والتكلفة في الحاسبة الرئيسية لمقارنة جدوى عرض القطعتين.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- محاكي الخصومات -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div>
+                            <h2 class="text-base font-black text-slate-900 dark:text-white">مُحاكي الخصومات الترويجية</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">اختبر تأثير التخفيض قبل إطلاق الحملة</p>
+                        </div>
+                        <span id="discountPctBadge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-sm font-black">0%</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold text-slate-500">
+                            <span>بدون خصم (0%)</span>
+                            <span>تخفيض كبير (70%)</span>
+                        </div>
+                        <input type="range" id="discountSlider" min="0" max="70" value="0" aria-label="نسبة الخصم" class="w-full bg-slate-200 dark:bg-slate-700">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                            <span class="text-[11px] font-bold text-slate-500 block">السعر بعد الخصم</span>
+                            <span id="simDiscountedPrice" class="text-base font-black text-slate-900 dark:text-white mt-0.5 block">0 د.ج</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                            <span class="text-[11px] font-bold text-slate-500 block">ربح القطعة بعد الخصم</span>
+                            <span id="simDiscountedUnitProfit" class="text-base font-black text-emerald-600 mt-0.5 block">0 د.ج</span>
+                        </div>
+                    </div>
+
+                    <div id="simDiscountAlert" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
+                        حرّك شريط الخصم أعلاه لمعرفة عدد المبيعات الإضافية المطلوبة لتعويض التخفيض.
+                    </div>
+                </div>
+
+                <!-- مخطط الأهداف الشهرية -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <h2 class="text-base font-black text-slate-900 dark:text-white">مُخطط تحقيق الهدف المالي الشهري</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">حدد صافي الربح الذي تطمح لتحقيقه هذا الشهر</p>
+                    </div>
+
+                    <div>
+                        <label for="monthlyProfitGoal" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">هدف صافي الربح الشهري المطلوب</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="decimal" id="monthlyProfitGoal" autocomplete="off" min="0" placeholder="مثال: 100000"
+                                class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-base font-black text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="curr-label absolute left-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">د.ج</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800">
+                            <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 block">الطلبيات الشهرية المطلوبة</span>
+                            <span id="goalMonthlyUnits" class="text-base sm:text-lg font-black text-indigo-900 dark:text-white mt-0.5 block">0 طلبية</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800">
+                            <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 block">المعدل اليومي (30 يوم)</span>
+                            <span id="goalDailyUnits" class="text-base sm:text-lg font-black text-emerald-900 dark:text-white mt-0.5 block">0 طلبية / يوم</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span class="text-slate-500">نسبة تحقق الهدف بالكمية المتوقعة حالياً:</span>
+                            <span id="goalProgressPct" class="text-indigo-600 dark:text-indigo-400 font-black">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="goalProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- التبويب 3: السيولة والتوسع والمتابعة اليومية           -->
+        <!-- ===================================================== -->
+        <section id="tab-cashflow" class="tab-panel hidden space-y-5">
+            <!-- محاكي أزمة السيولة والتوسع (Cash-Flow Trap) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">مُحاكي التدفق النقدي وأزمة السيولة (Cash-Flow & Scaling)</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">احسب رأس المال اللازم قبل رفع ميزانية الإعلانات حتى لا تتوقف عملياتك بسبب تأخر تحصيل أموال التوصيل</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-black">حماية السيولة</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="cfStockTiming" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">متى تشتري المخزون؟</label>
+                        <select id="cfStockTiming" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold">
+                            <option value="before">شراء مسبق قبل استقبال الطلبات</option>
+                            <option value="after">شراء بعد تأكيد الطلبات</option>
+                        </select>
+                        <p class="text-[10px] leading-5 text-slate-500 mt-1">اختر طريقة تمويل المخزون الفعلية في تجارتك.</p>
+                    </div>
+                    <div id="cfStockCoverageWrap">
+                        <label for="cfStockCoverageDays" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">كم يوماً يغطي المخزون المسبق؟</label>
+                        <input type="number" step="any" inputmode="numeric" id="cfStockCoverageDays" min="1" max="180" placeholder="مثال: 7" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold">
+                        <p class="text-[10px] leading-5 text-slate-500 mt-1">يُستخدم هذا الحقل عند اختيار الشراء المسبق فقط.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div>
+                        <label for="cfDailyOrders" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">حجم الطلبيات اليومية المستهدف</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="numeric" id="cfDailyOrders" min="0" placeholder="مثال: 20"
+                                class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">طلبية/يوم</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cfPayoutDays" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">مدة تحصيل أموال شركة التوصيل</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="numeric" id="cfPayoutDays" min="1" max="90" placeholder="مثال: 12"
+                                class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">يوم</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cfAvailableCash" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">السيولة النقدية المتاحة لديك الآن</label>
+                        <div class="relative">
+                            <input type="number" step="any" inputmode="decimal" id="cfAvailableCash" min="0" placeholder="مثال: 150000"
+                                class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="curr-label absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">د.ج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">رأس المال المطلوب لتغطية الدورة</span>
+                        <span id="cfRequiredCapital" class="text-lg font-black text-amber-700 dark:text-amber-300 mt-1 block">0 د.ج</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[11px] font-bold text-slate-500 block">الإنفاق النقدي اليومي (بضاعة + تشغيل + عمولة التحصيل)</span>
+                        <span id="cfDailyBurn" class="text-lg font-black text-slate-900 dark:text-white mt-1 block">0 د.ج</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[11px] font-bold text-slate-500 block">موقف السيولة الحالية</span>
+                        <span id="cfGapStatus" class="text-lg font-black text-slate-900 dark:text-white mt-1 block">—</span>
+                    </div>
+                </div>
+                <p id="cfAdvice" class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+                    أدخل عدد الطلبيات اليومية ومدة التحصيل لحساب السيولة المطلوبة للتوسع بأمان.
+                </p>
+            </div>
+
+            <!-- قمع الطلبات + تحليل الحساسية -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <h3 class="text-sm font-black text-slate-900 dark:text-white">قمع تحوّل الطلبات (Order Funnel)</h3>
+                    <div id="insFunnel" class="space-y-2.5 text-xs font-bold"></div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <h3 class="text-sm font-black text-slate-900 dark:text-white">تحليل الحساسية: ماذا لو تغيّر السوق؟</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs">
+                            <tbody id="insSens"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المتابعة اليومية للإنفاق الإعلاني -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">سجل المتابعة اليومية للحملات الإعلانية</h3>
+                        <p class="text-[11px] text-slate-500">سجّل إنفاقك وعدد طلباتك يومياً لمراقبة تكلفة الطلب الفعلية مقارنة بالحد الآمن</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <input type="date" id="dayDate" aria-label="التاريخ" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="number" step="any" id="daySpend" min="0" inputmode="decimal" placeholder="إنفاق الإعلان" aria-label="إنفاق الإعلان" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="number" id="dayOrders" min="0" step="1" inputmode="numeric" placeholder="عدد الطلبات" aria-label="عدد الطلبات" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button type="button" id="addDayBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold py-2.5 rounded-xl transition">إضافة اليوم</button>
+                </div>
+                <div id="dailySummary" class="text-xs font-bold"></div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs">
+                        <tbody id="dailyBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- التبويب 4: محفظة المنتجات المتعددة                    -->
+        <!-- ===================================================== -->
+        <section id="tab-portfolio" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
+                    <span class="text-xs font-bold text-slate-500">إجمالي إيرادات المحفظة</span>
+                    <div id="portTotalRevenue" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">0 د.ج</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
+                    <span class="text-xs font-bold text-slate-500">صافي ربح المحفظة (بعد الثوابت)</span>
+                    <div id="portTotalNetProfit" class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">0 د.ج</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
+                    <span class="text-xs font-bold text-slate-500">المنتج البطل (الأعلى ربحاً)</span>
+                    <div id="portHeroProduct" class="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400 mt-1.5 truncate">لا يوجد منتجات بعد</div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <h2 class="text-base font-black text-slate-900 dark:text-white">إدارة محفظة منتجات المتجر</h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="exportCsvBtn" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-xs font-bold text-emerald-700 dark:text-emerald-300 transition">
+                            تصدير CSV
+                        </button>
+                        <button type="button" id="clearPortfolioBtn" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-xs font-bold text-rose-600 transition">
+                            مسح المحفظة
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <input type="text" id="portNewName" maxlength="100" aria-label="اسم المنتج" autocomplete="off" placeholder="اسم المنتج..."
+                        class="lg:col-span-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="number" inputmode="decimal" id="portNewCost" autocomplete="off" min="0" step="any" aria-label="تكلفة المنتج" placeholder="تكلفة المنتج"
+                        class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="number" inputmode="decimal" id="portNewPrice" autocomplete="off" min="0" step="any" aria-label="سعر البيع" placeholder="سعر البيع"
+                        class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="flex gap-2">
+                        <input type="number" inputmode="numeric" id="portNewQty" autocomplete="off" min="1" step="1" aria-label="الكمية" placeholder="الكمية"
+                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="button" id="addPortfolioBtn"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 rounded-xl text-xs sm:text-sm shrink-0 transition">
+                            إضافة
+                        </button>
+                    </div>
+                </div>
+
+                <div id="portfolioEmptyState" class="py-10 text-center space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-700 dark:text-slate-200">محفظة المنتجات فارغة حالياً</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                        أضف منتجاتك في الحقول أعلاه أو احفظ المنتج من الحاسبة الرئيسية لمقارنة أرباحك واكتشاف المنتج البطل.
+                    </p>
+                </div>
+
+                <div id="portfolioTableWrapper" class="hidden overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+                                <th class="py-3 px-3 font-extrabold">المنتج</th>
+                                <th class="py-3 px-3 font-extrabold">التكلفة</th>
+                                <th class="py-3 px-3 font-extrabold">سعر البيع</th>
+                                <th class="py-3 px-3 font-extrabold">الكمية</th>
+                                <th class="py-3 px-3 font-extrabold">صافي الربح</th>
+                                <th class="py-3 px-3 font-extrabold text-center">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolioTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- التبويب 5: موزع الأرباح الذكي (Profit First)          -->
+        <!-- ===================================================== -->
+        <section id="tab-allocator" class="tab-panel hidden">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5 max-w-3xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">نظام توزيع الأرباح الذكي (Profit First)</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">قسّم صافي ربحك الشهري تلقائياً لحماية رأس المال وتنمية مشروعك</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[11px] font-bold text-slate-400 block">صافي الربح القابل للتوزيع</span>
+                        <span id="allocTotalProfit" class="text-base sm:text-lg font-black text-emerald-600 dark:text-emerald-400">0 د.ج</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">1. التوسع والبضاعة</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" step="any" id="allocStockPct" value="50" min="0" max="100" aria-label="نسبة التوسع" class="w-12 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 rounded-lg px-1.5 py-0.5 text-center text-xs font-black">
+                                <span class="text-xs font-bold">%</span>
+                            </div>
+                        </div>
+                        <div id="allocStockAmount" class="text-lg sm:text-xl font-black text-indigo-600 dark:text-indigo-400">0 د.ج</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">2. راتبك الشخصي</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" step="any" id="allocSalaryPct" value="30" min="0" max="100" aria-label="نسبة الراتب الشخصي" class="w-12 bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-700 rounded-lg px-1.5 py-0.5 text-center text-xs font-black">
+                                <span class="text-xs font-bold">%</span>
+                            </div>
+                        </div>
+                        <div id="allocSalaryAmount" class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">0 د.ج</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-900 dark:text-amber-200">3. صندوق الطوارئ</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" step="any" id="allocReservePct" value="20" min="0" max="100" aria-label="نسبة الطوارئ" class="w-12 bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-700 rounded-lg px-1.5 py-0.5 text-center text-xs font-black">
+                                <span class="text-xs font-bold">%</span>
+                            </div>
+                        </div>
+                        <div id="allocReserveAmount" class="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400">0 د.ج</div>
+                    </div>
+                </div>
+
+                <div id="allocWarning" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-600 text-center">
+                    تنبيه: مجموع النسب المئوية يجب أن يساوي 100% بالضبط.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. شريط التنقل السفلي للهواتف -->
+    <nav class="no-print sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5">
+        <div class="grid grid-cols-5 gap-1">
+            <button type="button" data-tab="calculator" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-extrabold text-[10px]">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2"/></svg>
+                <span>التسعير</span>
+            </button>
+            <button type="button" data-tab="offers" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px]">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10H7z"/></svg>
+                <span>الحزم</span>
+            </button>
+            <button type="button" data-tab="cashflow" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px]">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                <span>السيولة</span>
+            </button>
+            <button type="button" data-tab="portfolio" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px]">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg>
+                <span>المحفظة</span>
+            </button>
+            <button type="button" data-tab="allocator" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px]">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
+                <span>التوزيع</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 4. نافذة تأكيد مسح البيانات -->
+    <div id="resetConfirmModal" role="dialog" aria-modal="true" aria-label="تأكيد مسح البيانات" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 mx-auto flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white">تفريغ جميع الحقول والبيانات؟</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                سيتم مسح اسم المتجر، جميع الأرقام المدخلة، السجل اليومي، ومحفظة المنتجات لتعود المنظومة فارغة تماماً.
+            </p>
+            <div class="flex gap-2.5 pt-2">
+                <button type="button" id="confirmResetBtn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs transition">
+                    نعم، امسح الكل
+                </button>
+                <button type="button" id="cancelResetBtn" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-2.5 rounded-xl text-xs transition">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. نافذة التقرير المالي -->
+    <div id="reportModal" role="dialog" aria-modal="true" aria-label="معاينة التقرير المالي" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">معاينة التقرير المالي للمشروع</h3>
+                <button type="button" id="closeReportBtn" aria-label="إغلاق" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+            </div>
+            <div id="reportPreviewContent" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4 text-xs sm:text-sm"></div>
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="printReportBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 px-4 rounded-xl transition">
+                    طباعة / حفظ كـ PDF
+                </button>
+                <button type="button" id="copyReportBtn" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold py-3 px-4 rounded-xl transition">
+                    نسخ الملخص النصي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="printReportArea" class="hidden p-8 text-slate-900"></div>
+
+    <!-- 6. المحرك البرمجي -->
+    <script>
+        const STORAGE_KEY = 'smart_profit_pro_v5';
+        const MAX_INPUT = 1e12;
+        const DECIMAL_CURRENCIES = ['$', '€'];
+        const PRICE_STEP = { 'د.ج': 10, 'ر.س': 1, 'د.إ': 1, '$': 0.5, '€': 0.5 };
+        const VALID_CURRENCIES = ['د.ج', 'ر.س', 'د.إ', '$', '€'];
+
+        let appState = getDefaultState();
+        let maxCpaNow = 0;
+        let lastMetrics = {
+            netProfit: 0, unitProfit: 0, marginPct: 0, breakEven: 0,
+            hiddenLoss: 0, deliveredCount: 0, varCost: 0, realUnitCost: 0,
+            minSafePrice: 0, idealPrice: 0, totalRevenue: 0
+        };
+
+        function getDefaultState() {
+            return {
+                mode: 'pro',
+                storeName: '',
+                currency: 'د.ج',
+                prodName: '',
+                buyCost: '',
+                packCost: '',
+                fixedCost: '',
+                expectedQty: '',
+                quantityBasis: 'incoming',
+                confirmCostBasis: 'attempt',
+                sellPrice: '',
+                adsCpaCost: '',
+                deliveryRatePct: '',
+                retourFee: '',
+                confirmCost: '',
+                codFeePct: '',
+                confirmRatePct: '',
+                bundle2Price: '',
+                shippingCostAbsorbed: '',
+                bundleConversionPct: '',
+                cfDailyOrders: '',
+                cfStockTiming: 'before',
+                cfStockCoverageDays: '7',
+                cfPayoutDays: '',
+                cfAvailableCash: '',
+                discountPct: 0,
+                monthlyProfitGoal: '',
+                allocStockPct: 50,
+                allocSalaryPct: 30,
+                allocReservePct: 20,
+                daily: [],
+                portfolio: []
+            };
+        }
+
+        function isPlainObject(v) {
+            return v !== null && typeof v === 'object' && !Array.isArray(v);
+        }
+
+        function cleanText(v, max) {
+            return String(v ?? '').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, max);
+        }
+
+        function localDateStr(d = new Date()) {
+            const p = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+        }
+
+        function isValidDate(str) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+            const [y, m, d] = str.split('-').map(Number);
+            const dt = new Date(Date.UTC(y, m - 1, d));
+            return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+        }
+
+        function csvCell(v) {
+            let t = String(v ?? '');
+            if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+            return `"${t.replace(/"/g, '""')}"`;
+        }
+
+        function clampNumericInput(el) {
+            if (!el || el.type !== 'number' || el.value === '') return;
+            const v = parseFloat(el.value);
+            if (!Number.isFinite(v)) { el.value = ''; return; }
+            const min = el.min !== '' ? parseFloat(el.min) : null;
+            const max = el.max !== '' ? parseFloat(el.max) : MAX_INPUT;
+            let nv = v;
+            if (min !== null && Number.isFinite(min) && nv < min) nv = min;
+            if (Number.isFinite(max) && nv > max) nv = max;
+            if (nv !== v) {
+                el.value = nv;
+                showToast(`تم تعديل القيمة إلى الحد المسموح (${nv}).`);
+            }
+        }
+
+        function num(value) {
+            const n = parseFloat(value);
+            if (!Number.isFinite(n)) return 0;
+            return Math.min(MAX_INPUT, Math.max(0, n));
+        }
+
+        function formatNum(value) {
+            if (!Number.isFinite(value)) return '0';
+            const rounded = Math.round(value);
+            return (Object.is(rounded, -0) ? 0 : rounded).toLocaleString('en-US');
+        }
+
+        function formatMoney(value) {
+            if (!Number.isFinite(value)) value = 0;
+            const decimals = DECIMAL_CURRENCIES.includes(appState.currency) ? 2 : 0;
+            let n = Number(value.toFixed(decimals));
+            if (n === 0) n = 0;
+            const body = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            return `\u2066${n < 0 ? '-' : ''}${body}\u2069 ${appState.currency}`;
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : (type === 'success' ? 'bg-emerald-600 text-white' : 'bg-slate-900 dark:bg-indigo-600 text-white');
+            toast.className = `${colors} text-xs font-extrabold px-4 py-3 rounded-2xl shadow-lg transition-all duration-300`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 250);
+            }, 2500);
+        }
+
+        let storageWarned = false;
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                if (!storageWarned) {
+                    storageWarned = true;
+                    showToast('تعذّر حفظ البيانات محلياً (التخزين ممتلئ أو معطّل).', 'error');
+                }
+            }
+        }
+
+        function sanitizeState(parsed) {
+            const defaults = getDefaultState();
+            const merged = {};
+            Object.keys(defaults).forEach(k => {
+                merged[k] = Object.prototype.hasOwnProperty.call(parsed, k) ? parsed[k] : defaults[k];
+            });
+            merged.mode = merged.mode === 'quick' ? 'quick' : 'pro';
+            merged.quantityBasis = merged.quantityBasis === 'confirmed' ? 'confirmed' : 'incoming';
+            merged.confirmCostBasis = merged.confirmCostBasis === 'confirmed' ? 'confirmed' : 'attempt';
+            merged.cfStockTiming = merged.cfStockTiming === 'after' ? 'after' : 'before';
+            merged.cfStockCoverageDays = (Number.isFinite(Number(merged.cfStockCoverageDays)) && Number(merged.cfStockCoverageDays) > 0) ? String(Math.min(180, Number(merged.cfStockCoverageDays))) : '7';
+            ['storeName', 'prodName'].forEach(k => { merged[k] = typeof merged[k] === 'string' ? cleanText(merged[k], 100) : ''; });
+            ['buyCost', 'packCost', 'fixedCost', 'expectedQty', 'sellPrice', 'adsCpaCost',
+             'deliveryRatePct', 'retourFee', 'confirmCost', 'codFeePct', 'confirmRatePct',
+             'bundle2Price', 'shippingCostAbsorbed', 'bundleConversionPct',
+             'cfDailyOrders', 'cfStockCoverageDays', 'cfPayoutDays', 'cfAvailableCash', 'monthlyProfitGoal'].forEach(k => {
+                const v = merged[k];
+                merged[k] = (typeof v === 'string' || typeof v === 'number') && v !== '' && Number.isFinite(Number(v)) ? String(v) : '';
+            });
+            const pct = (v, d) => (Number.isFinite(Number(v)) ? Math.min(100, Math.max(0, Number(v))) : d);
+            merged.discountPct = Math.min(70, pct(merged.discountPct, 0));
+            merged.allocStockPct = pct(merged.allocStockPct, 50);
+            merged.allocSalaryPct = pct(merged.allocSalaryPct, 30);
+            merged.allocReservePct = pct(merged.allocReservePct, 20);
+            if (!VALID_CURRENCIES.includes(merged.currency)) merged.currency = 'د.ج';
+            merged.daily = Array.isArray(merged.daily)
+                ? merged.daily.filter(d => d && isValidDate(String(d.date)))
+                    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                    .slice(0, 366)
+                    .map((d, i) => ({ id: i + 1, date: String(d.date), spend: num(d.spend), orders: Math.floor(num(d.orders)) }))
+                : [];
+            const seen = new Set();
+            merged.portfolio = Array.isArray(merged.portfolio)
+                ? merged.portfolio.filter(item => item && typeof item === 'object' && cleanText(item.name, 100))
+                    .slice(0, 500)
+                    .map((item, index) => {
+                        let id = Number.isFinite(Number(item.id)) ? Number(item.id) : index + 1;
+                        while (seen.has(id)) id += 1000000;
+                        seen.add(id);
+                        return {
+                            id,
+                            name: cleanText(item.name, 100),
+                            cost: num(item.cost),
+                            price: num(item.price),
+                            qty: Math.min(1e9, Math.max(1, Math.floor(Number(item.qty) || 1)))
+                        };
+                    })
+                : [];
+            return merged;
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (!saved) return;
+                const parsed = JSON.parse(saved);
+                if (!isPlainObject(parsed)) return;
+                appState = sanitizeState(parsed);
+            } catch (e) {
+                appState = getDefaultState();
+            }
+        }
+
+        function setMode(mode) {
+            appState.mode = mode === 'quick' ? 'quick' : 'pro';
+            const isQuick = appState.mode === 'quick';
+            document.getElementById('codProCard').classList.toggle('hidden', isQuick);
+            document.getElementById('modeQuickBtn').setAttribute('aria-pressed', String(isQuick));
+            document.getElementById('modeProBtn').setAttribute('aria-pressed', String(!isQuick));
+            const qbSel = document.getElementById('quantityBasis');
+            if (qbSel) qbSel.disabled = isQuick;
+            document.getElementById('modeQuickBtn').className = isQuick
+                ? 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm'
+                : 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition text-slate-600 dark:text-slate-300';
+            document.getElementById('modeProBtn').className = !isQuick
+                ? 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white shadow-sm'
+                : 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition text-slate-600 dark:text-slate-300';
+            saveState();
+            recalculateAll();
+        }
+
+        function syncInputsFromState() {
+            const ids = [
+                'storeNameInput', 'currencySelect', 'prodName', 'buyCost', 'packCost', 'fixedCost',
+                'expectedQty', 'quantityBasis', 'confirmCostBasis', 'sellPrice', 'adsCpaCost', 'deliveryRatePct', 'retourFee',
+                'confirmCost', 'codFeePct', 'confirmRatePct', 'bundle2Price', 'shippingCostAbsorbed',
+                'bundleConversionPct', 'cfDailyOrders', 'cfStockTiming', 'cfStockCoverageDays', 'cfPayoutDays', 'cfAvailableCash',
+                'monthlyProfitGoal', 'allocStockPct', 'allocSalaryPct', 'allocReservePct'
+            ];
+            const map = { storeNameInput: 'storeName', currencySelect: 'currency' };
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const key = map[id] || id;
+                el.value = appState[key] ?? '';
+            });
+            document.getElementById('discountSlider').value = appState.discountPct || 0;
+            document.querySelectorAll('.curr-label').forEach(el => { el.textContent = appState.currency; });
+            setMode(appState.mode);
+        }
+
+        function readInputsToState() {
+            appState.storeName = document.getElementById('storeNameInput').value;
+            appState.currency = document.getElementById('currencySelect').value;
+            appState.quantityBasis = document.getElementById('quantityBasis').value;
+            appState.confirmCostBasis = document.getElementById('confirmCostBasis').value;
+            appState.cfStockTiming = document.getElementById('cfStockTiming').value;
+            ['prodName', 'buyCost', 'packCost', 'fixedCost', 'expectedQty', 'sellPrice',
+             'adsCpaCost', 'deliveryRatePct', 'retourFee', 'confirmCost', 'codFeePct',
+             'confirmRatePct', 'bundle2Price', 'shippingCostAbsorbed', 'bundleConversionPct',
+             'cfDailyOrders', 'cfStockCoverageDays', 'cfPayoutDays', 'cfAvailableCash', 'monthlyProfitGoal'].forEach(id => {
+                appState[id] = document.getElementById(id).value;
+            });
+            appState.discountPct = parseFloat(document.getElementById('discountSlider').value) || 0;
+            appState.allocStockPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('allocStockPct').value) || 0));
+            appState.allocSalaryPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('allocSalaryPct').value) || 0));
+            appState.allocReservePct = Math.min(100, Math.max(0, parseFloat(document.getElementById('allocReservePct').value) || 0));
+            document.querySelectorAll('.curr-label').forEach(el => { el.textContent = appState.currency; });
+            saveState();
+        }
+
+        function getEffectiveCodParams() {
+            if (appState.mode === 'quick') {
+                return { adsCpa: 0, deliveryRate: 1, retourFee: 0, confirmCost: 0, codFeeRate: 0, confirmRate: 1, quantityBasis: 'incoming', confirmCostBasis: 'attempt' };
+            }
+            const adsCpa = num(appState.adsCpaCost);
+            const rawRate = appState.deliveryRatePct === '' ? 100 : Math.min(100, num(appState.deliveryRatePct));
+            const deliveryRate = rawRate / 100;
+            const retourFee = num(appState.retourFee);
+            const confirmCost = num(appState.confirmCost);
+            const codFeeRate = Math.min(50, num(appState.codFeePct)) / 100;
+            const confirmRate = (appState.confirmRatePct === '' ? 100 : Math.min(100, num(appState.confirmRatePct))) / 100;
+            return { adsCpa, deliveryRate, retourFee, confirmCost, codFeeRate, confirmRate, quantityBasis: appState.quantityBasis || 'incoming', confirmCostBasis: appState.confirmCostBasis || 'attempt' };
+        }
+
+        function recalculateAll() {
+            const buy = num(appState.buyCost);
+            const pack = num(appState.packCost);
+            const fixed = num(appState.fixedCost);
+            const totalOrders = num(appState.expectedQty);
+            const price = num(appState.sellPrice);
+
+            const { adsCpa, deliveryRate, retourFee, confirmCost, codFeeRate, confirmRate, quantityBasis, confirmCostBasis } = getEffectiveCodParams();
+            const inputQty = Math.floor(totalOrders);
+            const hasAnyInput = buy > 0 || pack > 0 || fixed > 0 || inputQty > 0 || price > 0;
+            const incomingPerInput = quantityBasis === 'confirmed' ? (confirmRate > 0 ? 1 / confirmRate : 0) : 1;
+            const confirmedPerInput = quantityBasis === 'confirmed' ? 1 : confirmRate;
+            const deliveredPerInput = confirmedPerInput * deliveryRate;
+            const returnedPerInput = confirmedPerInput * (1 - deliveryRate);
+            const confirmBillablePerInput = confirmCostBasis === 'confirmed' ? confirmedPerInput : incomingPerInput;
+            const incomingCount = inputQty * incomingPerInput;
+            const confirmedCount = inputQty * confirmedPerInput;
+            const deliveredCount = inputQty * deliveredPerInput;
+            const returnedCount = inputQty * returnedPerInput;
+            const totalAdsCost = incomingCount * adsCpa;
+            const totalConfirmCost = inputQty * confirmBillablePerInput * confirmCost;
+            const totalRetourPenalty = returnedCount * retourFee;
+            const totalCodFees = deliveredCount * price * codFeeRate;
+            const hiddenLoss = totalAdsCost + totalConfirmCost + totalRetourPenalty + totalCodFees;
+            const varCost = buy + pack;
+            const totalRevenue = deliveredCount * price;
+            const netProfit = totalRevenue - (deliveredCount * varCost) - hiddenLoss - fixed;
+            const hasRates = deliveredPerInput > 0;
+            const overheadPerDelivered = hasRates ? (incomingPerInput * adsCpa + confirmBillablePerInput * confirmCost + returnedPerInput * retourFee) / deliveredPerInput : 0;
+            const codFeePerDelivered = price * codFeeRate;
+            const realUnitCost = hasRates ? (varCost + codFeePerDelivered + overheadPerDelivered) : 0;
+            const unitProfit = (price > 0 && hasRates) ? (price - realUnitCost) : 0;
+            const marginPct = (price > 0 && hasRates) ? (unitProfit / price) * 100 : 0;
+            const contributionPerInput = deliveredPerInput * (price * (1 - codFeeRate) - varCost)
+                - incomingPerInput * adsCpa - confirmBillablePerInput * confirmCost - returnedPerInput * retourFee;
+            const breakEvenOrders = (fixed > 0 && contributionPerInput > 0) ? Math.ceil(fixed / contributionPerInput) : 0;
+            const breakEvenImpossible = fixed > 0 && price > 0 && contributionPerInput <= 0;
+            const minSafePrice = hasRates
+                ? ((varCost + overheadPerDelivered) / (1 - codFeeRate)) + (deliveredCount > 0 ? fixed / (deliveredCount * (1 - codFeeRate)) : 0)
+                : 0;
+            const idealPrice = hasRates ? minSafePrice * 1.35 : 0;
+            const qHint = document.getElementById('quantityBasisHint');
+            if (qHint) qHint.textContent = appState.mode === 'quick' ? 'في الوضع السريع تُعتبر كل الطلبيات مؤكدة ومستلمة.' : quantityBasis === 'confirmed' ? 'العدد المدخل هو المؤكد؛ سيُقدّر النظام عدد الواردات وفق نسبة التأكيد.' : 'العدد المدخل هو الوارد؛ سيُقدّر النظام عدد المؤكدات وفق نسبة التأكيد.';
+
+            lastMetrics = {
+                netProfit, unitProfit, marginPct, breakEven: breakEvenOrders,
+                hiddenLoss, deliveredCount, varCost, realUnitCost,
+                minSafePrice, idealPrice, totalRevenue, incomingCount, confirmedCount, returnedCount, contributionPerInput, incomingPerInput, confirmedPerInput, deliveredPerInput, returnedPerInput, confirmBillablePerInput, adsCpa, confirmCost, retourFee, codFeeRate, deliveryRate, confirmRate, quantityBasis, confirmCostBasis
+            };
+
+            const kpiNetEl = document.getElementById('kpiNetProfit');
+            kpiNetEl.textContent = formatMoney(netProfit);
+            kpiNetEl.className = `text-lg sm:text-2xl font-black mt-1 truncate ${netProfit < 0 ? 'text-rose-600' : (netProfit > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white')}`;
+            document.getElementById('kpiNetProfitSub').textContent = hasAnyInput
+                ? (netProfit >= 0 ? 'صافي ربح شهري متوقع' : 'تحذير: صافي خسارة شهرية')
+                : 'أدخل البيانات للبدء';
+
+            const kpiUnitEl = document.getElementById('kpiUnitProfit');
+            kpiUnitEl.textContent = formatMoney(unitProfit);
+            kpiUnitEl.className = `text-lg sm:text-2xl font-black mt-1 truncate ${unitProfit < 0 ? 'text-rose-600' : 'text-indigo-600 dark:text-indigo-400'}`;
+            document.getElementById('kpiMarginPct').textContent = `هامش الربح: ${marginPct.toFixed(1)}%`;
+            document.getElementById('kpiBreakEven').textContent = breakEvenImpossible ? 'غير ممكن' : ((fixed > 0 && price <= 0) ? '—' : `${formatNum(breakEvenOrders)} طلبية`);
+            document.getElementById('kpiHiddenLoss').textContent = formatMoney(hiddenLoss);
+            document.getElementById('kpiDeliveredCount').textContent = `الواردة: ${formatNum(incomingCount)} | المؤكدة: ${formatNum(confirmedCount)} | المستلمة: ${formatNum(deliveredCount)}`;
+
+            document.getElementById('detailVarCost').textContent = formatMoney(varCost);
+            document.getElementById('detailRealUnitCost').textContent = formatMoney(realUnitCost);
+            document.getElementById('detailMinSafePrice').textContent = formatMoney(minSafePrice);
+            document.getElementById('detailIdealPrice').textContent = formatMoney(idealPrice);
+            document.getElementById('detailTotalRevenue').textContent = formatMoney(totalRevenue);
+
+            if (totalRevenue > 0) {
+                const profitRatio = Math.max(0, Math.min(100, (netProfit / totalRevenue) * 100));
+                document.getElementById('barCostSegment').style.width = `${100 - profitRatio}%`;
+                document.getElementById('barProfitSegment').style.width = `${profitRatio}%`;
+                document.getElementById('barRatioText').textContent = `${profitRatio.toFixed(1)}% صافي ربح`;
+            } else {
+                document.getElementById('barCostSegment').style.width = '0%';
+                document.getElementById('barProfitSegment').style.width = '0%';
+                document.getElementById('barRatioText').textContent = '0% ربح';
+            }
+
+            const badge = document.getElementById('healthBadge');
+            const msg = document.getElementById('advisorMessage');
+            if (!hasAnyInput || price === 0) {
+                badge.textContent = 'بانتظار الإدخال';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500';
+                msg.textContent = 'ابدأ بإدخال تكلفة الشراء وسعر البيع ليقوم النظام بتحليل ربحية منتجك واقتراح السعر الآمن والمثالي فوراً.';
+            } else if (deliveryRate === 0) {
+                badge.textContent = 'نسبة الاستلام 0%';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+                msg.textContent = 'لا توجد طلبيات مستلمة. عدّل نسبة الاستلام لحساب الربح بدقة.';
+            } else if (quantityBasis === 'confirmed' && confirmRate === 0) {
+                badge.textContent = 'نسبة التأكيد 0%';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+                msg.textContent = 'لا يمكن تقدير الطلبات الواردة عندما تكون نسبة التأكيد 0% والكمية مُدخلة كمؤكدة. عدّل نسبة التأكيد.';
+            } else if (unitProfit < 0 || (inputQty > 0 && netProfit < 0)) {
+                badge.textContent = 'خطر خسارة!';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-rose-100 dark:bg-rose-950 text-rose-600';
+                msg.textContent = `تنبيه: سعر البيع (${formatMoney(price)}) أقل من السعر الآمن (${formatMoney(minSafePrice)}). السعر المقترح للربح المريح هو ${formatMoney(idealPrice)}.`;
+            } else if (marginPct < 20) {
+                badge.textContent = 'هامش ضعيف';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+                msg.textContent = `هامش ربحك (${marginPct.toFixed(1)}%) ضيق أمام تقلبات الإعلان والروتور. السعر المثالي المقترح هو ${formatMoney(idealPrice)}.`;
+            } else {
+                badge.textContent = 'تسعير ممتاز ومربح';
+                badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+                msg.textContent = `أداء مالي قوي! تحقق ربح مساهمة ${formatMoney(unitProfit)} في كل قطعة مستلمة بهامش ${marginPct.toFixed(1)}%.`;
+            }
+
+            updateDiscountSimulator(price, realUnitCost, deliveredCount, unitProfit, hasRates);
+            updateGoalTracker(contributionPerInput, inputQty);
+            updateBundlesSimulator(price, varCost, deliveredPerInput, adsCpa * incomingPerInput, confirmCost * confirmBillablePerInput, retourFee, codFeeRate, inputQty, returnedPerInput);
+            updateCashFlowSimulator(varCost, adsCpa * incomingPerInput, confirmCost * confirmBillablePerInput, returnedPerInput, retourFee, confirmedPerInput, incomingPerInput, deliveredPerInput, price, codFeeRate, fixed / 30);
+            renderInsights();
+            renderPortfolio();
+            updateProfitAllocator();
+        }
+
+        function applySuggestedMargin(pct) {
+            readInputsToState();
+            const buy = num(appState.buyCost);
+            const pack = num(appState.packCost);
+            const { adsCpa, deliveryRate, retourFee, confirmCost, codFeeRate, confirmRate, quantityBasis, confirmCostBasis } = getEffectiveCodParams();
+            if (deliveryRate === 0 || (quantityBasis === 'confirmed' && confirmRate === 0)) {
+                showToast('نسبة الاستلام 0%: أدخل نسبة استلام أكبر من صفر أولاً.', 'error');
+                return;
+            }
+            const incomingPer = quantityBasis === 'confirmed' ? 1 / confirmRate : 1;
+            const confirmedPer = quantityBasis === 'confirmed' ? 1 : confirmRate;
+            const billablePer = confirmCostBasis === 'confirmed' ? confirmedPer : incomingPer;
+            const deliveredPer = confirmedPer * deliveryRate;
+            if (!(deliveredPer > 0)) {
+                showToast('نسب التأكيد/الاستلام تساوي صفراً: لا يمكن حساب السعر المقترح.', 'error');
+                return;
+            }
+            const baseCost = buy + pack + ((incomingPer * adsCpa + billablePer * confirmCost + confirmedPer * (1 - deliveryRate) * retourFee) / deliveredPer);
+            if (baseCost <= 0) {
+                showToast('أدخل تكلفة الشراء أولاً لحساب السعر المقترح.', 'error');
+                return;
+            }
+            const denom = 1 - (pct / 100) - codFeeRate;
+            if (denom <= 0) {
+                showToast('مجموع الهامش وعمولة التحصيل يتجاوز 100%.', 'error');
+                return;
+            }
+            const step = PRICE_STEP[appState.currency] || 1;
+            const suggested = Math.min(MAX_INPUT, Math.ceil((baseCost / denom) / step) * step);
+            if (!Number.isFinite(suggested)) {
+                showToast('تعذّر حساب السعر المقترح بالقيم الحالية.', 'error');
+                return;
+            }
+            document.getElementById('sellPrice').value = suggested;
+            readInputsToState();
+            recalculateAll();
+            showToast(`تم تطبيق السعر المقترح (هامش ${pct}%): ${formatMoney(suggested)}`, 'success');
+        }
+
+        function updateBundlesSimulator(price, varCost, deliveredPerInput, adsPerInput, confirmPerInput, retourFee, codFeeRate, totalInputOrders, returnedPerInput) {
+            const b1El = document.getElementById('bundle1Profit');
+            const b2El = document.getElementById('bundle2Profit');
+            const extraEl = document.getElementById('bundleExtraMonthly');
+            const verdict = document.getElementById('bundleVerdict');
+
+            if (price <= 0 || deliveredPerInput <= 0) {
+                b1El.textContent = formatMoney(0);
+                b2El.textContent = formatMoney(0);
+                extraEl.textContent = formatMoney(0);
+                verdict.textContent = 'أدخل سعر البيع والتكلفة في الحاسبة الرئيسية لمقارنة جدوى عرض القطعتين.';
+                return;
+            }
+
+            const sharedOrderOverhead = adsPerInput + confirmPerInput + (returnedPerInput * retourFee);
+            const p1 = (deliveredPerInput * (price * (1 - codFeeRate) - varCost)) - sharedOrderOverhead;
+
+            const bundlePrice = appState.bundle2Price !== '' ? num(appState.bundle2Price) : (price * 2 * 0.9);
+            const shipAbsorbed = num(appState.shippingCostAbsorbed);
+            const p2 = (deliveredPerInput * (bundlePrice * (1 - codFeeRate) - (2 * varCost) - shipAbsorbed)) - sharedOrderOverhead;
+
+            const convPct = appState.bundleConversionPct !== '' ? Math.min(100, num(appState.bundleConversionPct)) : 25;
+            const extraPerConvertedOrder = p2 - p1;
+            const extraMonthly = totalInputOrders * (convPct / 100) * extraPerConvertedOrder;
+
+            b1El.textContent = formatMoney(p1);
+            b2El.textContent = formatMoney(p2);
+            b2El.className = `text-lg font-black mt-1 block ${p2 >= p1 ? 'text-indigo-600 dark:text-indigo-400' : 'text-rose-600'}`;
+            extraEl.textContent = formatMoney(extraMonthly);
+            extraEl.className = `text-lg font-black mt-1 block ${extraMonthly >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'}`;
+
+            if (p2 > p1) {
+                verdict.textContent = `عرض القطعتين بسعر ${formatMoney(bundlePrice)} يرفع ربحك في الطلبية الواحدة بمقدار ${formatMoney(extraPerConvertedOrder)} لأن تكلفة الإعلان والتأكيد تُدفع مرة واحدة فقط.`;
+            } else {
+                verdict.textContent = `تنبيه: سعر عرض القطعتين (${formatMoney(bundlePrice)}) مع التوصيل المجاني يحقق ربحاً أقل من بيع قطعة واحدة. ارفع سعر العرض قليلاً.`;
+            }
+        }
+
+        function updateCashFlowSimulator(varCost, adsCpa, confirmCost, returnedPerInput, retourFee, confirmedPerInput, incomingPerInput, deliveredPerInput, price, codFeeRate, dailyFixedCost) {
+            const dailyOrders = num(appState.cfDailyOrders);
+            const payoutDays = appState.cfPayoutDays !== '' ? Math.min(90, Math.max(1, num(appState.cfPayoutDays))) : 10;
+            const availableCash = num(appState.cfAvailableCash);
+            const stockTiming = appState.cfStockTiming === 'after' ? 'after' : 'before';
+            const stockCoverageDays = Math.min(180, Math.max(1, num(appState.cfStockCoverageDays) || 7));
+            const reqEl = document.getElementById('cfRequiredCapital');
+            const burnEl = document.getElementById('cfDailyBurn');
+            const statusEl = document.getElementById('cfGapStatus');
+            const adviceEl = document.getElementById('cfAdvice');
+            const stockWrap = document.getElementById('cfStockCoverageWrap');
+            if (stockWrap) stockWrap.classList.toggle('hidden', stockTiming !== 'before');
+
+            const inventoryPerOrder = confirmedPerInput * varCost;
+            const dailyInventory = dailyOrders * inventoryPerOrder;
+            const perOrderOperating = adsCpa + confirmCost + returnedPerInput * retourFee + deliveredPerInput * price * codFeeRate;
+            const dailyOperating = dailyOrders * perOrderOperating + dailyFixedCost;
+            const inventoryCapital = stockTiming === 'before'
+                ? dailyInventory * stockCoverageDays
+                : dailyInventory * payoutDays;
+            const operatingCapital = dailyOperating * payoutDays;
+            const requiredCapital = inventoryCapital + operatingCapital;
+            const dailyBurn = dailyInventory + dailyOperating;
+
+            burnEl.textContent = formatMoney(dailyBurn);
+            reqEl.textContent = formatMoney(requiredCapital);
+            if (dailyOrders <= 0 || (dailyBurn <= 0 && requiredCapital <= 0)) {
+                statusEl.textContent = '—';
+                statusEl.className = 'text-lg font-black text-slate-900 dark:text-white mt-1 block';
+                adviceEl.textContent = 'أدخل عدد الطلبيات اليومية ومدة التحصيل لحساب السيولة المطلوبة.';
+                return;
+            }
+            if (appState.cfAvailableCash === '') {
+                statusEl.textContent = 'أدخل رصيدك';
+                statusEl.className = 'text-lg font-black text-amber-600 mt-1 block';
+                adviceEl.textContent = stockTiming === 'before'
+                    ? `في نموذج الشراء المسبق، تحتاج إلى تمويل مخزون يغطي ${formatNum(stockCoverageDays)} أيام، إضافة إلى مصاريف التشغيل خلال ${formatNum(payoutDays)} أيام التحصيل. إجمالي السيولة التقديري: ${formatMoney(requiredCapital)}.`
+                    : `في نموذج الشراء بعد التأكيد، تُموّل البضاعة للطلبات المؤكدة خلال دورة التحصيل البالغة ${formatNum(payoutDays)} أيام، إضافة إلى مصاريف التشغيل. إجمالي السيولة التقديري: ${formatMoney(requiredCapital)}.`;
+                return;
+            }
+            const gap = availableCash - requiredCapital;
+            const capitalPerOrder = (stockTiming === 'before' ? inventoryPerOrder * stockCoverageDays : inventoryPerOrder * payoutDays) + perOrderOperating * payoutDays;
+            const fixedCapital = dailyFixedCost * payoutDays;
+            const maxSafeDaily = capitalPerOrder > 0 ? Math.max(0, Math.floor((availableCash - fixedCapital) / capitalPerOrder)) : 0;
+            const capTxt = capitalPerOrder > 0 ? `نحو ${formatNum(maxSafeDaily)} طلبية/يوم` : 'غير محدودة بالتكاليف المدخلة';
+            if (gap >= 0) {
+                statusEl.textContent = `فائض ${formatMoney(gap)}`;
+                statusEl.className = 'text-lg font-black text-emerald-600 dark:text-emerald-400 mt-1 block';
+                adviceEl.textContent = `السيولة الحالية تغطي النموذج المختار. الطاقة اليومية التقديرية لرصيدك: ${capTxt}.`;
+            } else {
+                statusEl.textContent = `عجز ${formatMoney(Math.abs(gap))}`;
+                statusEl.className = 'text-lg font-black text-rose-600 mt-1 block';
+                adviceEl.textContent = `تحذير سيولة: ينقصك ${formatMoney(Math.abs(gap))} لتغطية النموذج المختار. خفّض حجم الطلبيات أو زِد رأس المال أو قلّص مدة التحصيل.`;
+            }
+        }
+
+        function updateDiscountSimulator(price, realUnitCost, deliveredCount, currentUnitProfit, hasRates) {
+            const discPct = appState.discountPct;
+            document.getElementById('discountPctBadge').textContent = `${discPct}%`;
+            const discountedPrice = price * (1 - discPct / 100);
+            const { codFeeRate } = getEffectiveCodParams();
+            const discountedUnitProfit = (price > 0 && hasRates) ? (discountedPrice - realUnitCost + (price * codFeeRate) - (discountedPrice * codFeeRate)) : 0;
+
+            document.getElementById('simDiscountedPrice').textContent = formatMoney(discountedPrice);
+            const unitEl = document.getElementById('simDiscountedUnitProfit');
+            unitEl.textContent = formatMoney(discountedUnitProfit);
+            unitEl.className = `text-base font-black mt-0.5 block ${discountedUnitProfit < 0 ? 'text-rose-600' : 'text-emerald-600'}`;
+
+            const alertBox = document.getElementById('simDiscountAlert');
+            if (price <= 0) {
+                alertBox.textContent = 'أدخل سعر البيع في الحاسبة الرئيسية أولاً لمحاكاة الخصم.';
+                alertBox.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300';
+            } else if (!hasRates) {
+                alertBox.textContent = 'لا توجد طلبيات مستلمة وفق النسب الحالية: تحقق من نسبتي الاستلام والتأكيد.';
+                alertBox.className = 'p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-800 dark:text-amber-300';
+            } else if (discPct === 0) {
+                alertBox.textContent = 'حرّك شريط الخصم أعلاه لمعرفة عدد المبيعات الإضافية المطلوبة لتعويض التخفيض.';
+                alertBox.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300';
+            } else if (discountedUnitProfit <= 0) {
+                alertBox.textContent = `تحذير: خصم ${discPct}% يجعل سعر البيع أقل من التكلفة الحقيقية! ستخسر ${formatMoney(Math.abs(discountedUnitProfit))} في كل قطعة.`;
+                alertBox.className = 'p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-xs font-extrabold text-rose-700 dark:text-rose-300';
+            } else {
+                const currentTotalProfit = currentUnitProfit * deliveredCount;
+                if (currentTotalProfit <= 0) {
+                    alertBox.textContent = `بعد خصم ${discPct}% يبقى ربح القطعة ${formatMoney(discountedUnitProfit)}. ارفع الكمية أو خفّض التكاليف أولاً.`;
+                } else {
+                    const neededUnits = Math.ceil(currentTotalProfit / discountedUnitProfit);
+                    const extraUnits = Math.max(0, neededUnits - Math.round(deliveredCount));
+                    alertBox.textContent = `للحفاظ على نفس أرباحك الحالية بعد خصم ${discPct}%، تحتاج لبيع ${formatNum(neededUnits)} قطعة مستلمة (أي +${formatNum(extraUnits)} قطعة إضافية).`;
+                }
+                alertBox.className = 'p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-800 dark:text-amber-300';
+            }
+        }
+
+        function updateGoalTracker(contribPerOrder, currentOrders) {
+            const goal = num(appState.monthlyProfitGoal);
+            const fixed = num(appState.fixedCost);
+            if (goal > 0 && contribPerOrder <= 0) {
+                document.getElementById('goalMonthlyUnits').textContent = 'غير ممكن بالتسعير الحالي';
+                document.getElementById('goalDailyUnits').textContent = 'ارفع السعر أو خفّض التكاليف';
+                document.getElementById('goalProgressPct').textContent = '0%';
+                document.getElementById('goalProgressBar').style.width = '0%';
+                return;
+            }
+            if (goal <= 0) {
+                document.getElementById('goalMonthlyUnits').textContent = '0 طلبية';
+                document.getElementById('goalDailyUnits').textContent = '0 طلبية / يوم';
+                document.getElementById('goalProgressPct').textContent = '0%';
+                document.getElementById('goalProgressBar').style.width = '0%';
+                return;
+            }
+            const neededOrders = Math.ceil((goal + fixed) / contribPerOrder);
+            const dailyOrders = (neededOrders / 30).toFixed(1);
+            const pct = Math.min(100, Math.round((currentOrders / neededOrders) * 100));
+            document.getElementById('goalMonthlyUnits').textContent = `${formatNum(neededOrders)} طلبية`;
+            document.getElementById('goalDailyUnits').textContent = `${dailyOrders} طلبية / يوم`;
+            document.getElementById('goalProgressPct').textContent = `${pct}%`;
+            document.getElementById('goalProgressBar').style.width = `${pct}%`;
+        }
+
+        function netFor(o) {
+            const price = num(appState.sellPrice) * (o.priceMul || 1);
+            const buy = num(appState.buyCost), pack = num(appState.packCost), fixed = num(appState.fixedCost);
+            const n = Math.floor(num(appState.expectedQty));
+            const { adsCpa, deliveryRate, retourFee, confirmCost, codFeeRate, confirmRate, quantityBasis, confirmCostBasis } = getEffectiveCodParams();
+            const incomingPer = quantityBasis === 'confirmed' ? (confirmRate > 0 ? 1 / confirmRate : 0) : 1;
+            const confirmedPer = quantityBasis === 'confirmed' ? 1 : confirmRate;
+            const r = Math.min(1, Math.max(0, deliveryRate + (o.rateDelta || 0)));
+            const deliveredPer = confirmedPer * r;
+            const returnedPer = confirmedPer * (1 - r);
+            const confirmBillablePer = confirmCostBasis === 'confirmed' ? confirmedPer : incomingPer;
+            const ads = adsCpa * (o.adsMul || 1);
+            const contribution = deliveredPer * (price * (1 - codFeeRate) - buy - pack)
+                - incomingPer * ads - confirmBillablePer * confirmCost - returnedPer * retourFee;
+            return n * contribution - fixed;
+        }
+
+        function renderInsights() {
+            const price = num(appState.sellPrice);
+            const { adsCpa, deliveryRate, retourFee, confirmCost, codFeeRate, confirmRate, quantityBasis, confirmCostBasis } = getEffectiveCodParams();
+            const incomingPer = quantityBasis === 'confirmed' ? (confirmRate > 0 ? 1 / confirmRate : 0) : 1;
+            const confirmedPer = quantityBasis === 'confirmed' ? 1 : confirmRate;
+            const billablePer = confirmCostBasis === 'confirmed' ? confirmedPer : incomingPer;
+            const deliveredPer = confirmedPer * deliveryRate;
+            const maxAdsPerInput = deliveredPer * (price * (1 - codFeeRate) - lastMetrics.varCost) - billablePer * confirmCost - confirmedPer * (1 - deliveryRate) * retourFee;
+            const contrib = incomingPer > 0 ? maxAdsPerInput / incomingPer : 0;
+            const cpaEl = document.getElementById('insMaxCpa'), note = document.getElementById('insMaxCpaNote');
+            maxCpaNow = 0;
+
+            if (price <= 0 || lastMetrics.varCost <= 0) {
+                cpaEl.textContent = '—';
+                cpaEl.className = 'text-lg font-black shrink-0 text-slate-500';
+                note.textContent = 'أدخل التكلفة وسعر البيع لحسابها.';
+            } else if (contrib <= 0) {
+                cpaEl.textContent = 'غير ممكن';
+                cpaEl.className = 'text-lg font-black shrink-0 text-rose-600';
+                note.textContent = 'السعر الحالي لا يترك هامشاً للإعلان.';
+            } else {
+                maxCpaNow = contrib;
+                cpaEl.textContent = formatMoney(contrib);
+                cpaEl.className = 'text-lg font-black shrink-0 ' + (adsCpa > contrib ? 'text-rose-600' : 'text-emerald-600');
+                note.textContent = adsCpa > contrib
+                    ? `تكلفتك (${formatMoney(adsCpa)}) أعلى من الحد الآمن!`
+                    : (adsCpa > 0 ? `تكلفتك (${formatMoney(adsCpa)}) ضمن الحد الآمن.` : 'فوق هذا الرقم تخسر على كل طلب.');
+            }
+
+            const n = Math.floor(num(appState.expectedQty));
+            const incoming = lastMetrics.incomingCount || 0;
+            const confirmed = lastMetrics.confirmedCount || 0;
+            const delivered = lastMetrics.deliveredCount || 0;
+            const pctConfirmed = incoming > 0 ? confirmed / incoming * 100 : 0;
+            const pctDelivered = incoming > 0 ? delivered / incoming * 100 : 0;
+            const rows = [['الطلبات الواردة', 100, incoming], ['الطلبات المؤكدة', pctConfirmed, confirmed], ['الطلبات المستلمة', pctDelivered, delivered]];
+            document.getElementById('insFunnel').innerHTML = n <= 0
+                ? '<span class="text-slate-400">أدخل عدد الطلبيات المتوقعة في الحاسبة الرئيسية.</span>'
+                : rows.map(([l, pct, v]) => `<div><div class="flex justify-between mb-1"><span>${l}</span><span>${formatNum(v)} (${pct.toFixed(1)}%)</span></div><div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700"><div class="h-2 rounded-full bg-indigo-500" style="width:${Math.min(100, pct)}%"></div></div></div>`).join('');
+
+            const base = netFor({});
+            const scen = [
+                ['الوضع الحالي', {}],
+                ['نسبة الاستلام -10 نقاط', { rateDelta: -0.1 }],
+                ['نسبة الاستلام -20 نقطة', { rateDelta: -0.2 }],
+                ['تكلفة الإعلان +20%', { adsMul: 1.2 }],
+                ['سعر البيع -10%', { priceMul: 0.9 }]
+            ];
+            const scenList = appState.mode === 'quick' ? scen.filter(([, o]) => o.priceMul || !Object.keys(o).length) : scen;
+            document.getElementById('insSens').innerHTML = scenList.map(([l, o]) => {
+                const v = netFor(o);
+                return `<tr class="border-b border-slate-100 dark:border-slate-800"><td class="py-2 font-bold">${l}</td><td class="py-2 font-black ${v < 0 ? 'text-rose-600' : 'text-emerald-600'}">${formatMoney(v)}</td><td class="py-2 text-slate-400">${o.rateDelta || o.adsMul || o.priceMul ? formatMoney(v - base) : ''}</td></tr>`;
+            }).join('');
+
+            renderDaily();
+        }
+
+        function addDay() {
+            const date = document.getElementById('dayDate').value;
+            const spend = num(document.getElementById('daySpend').value);
+            const orders = Math.floor(num(document.getElementById('dayOrders').value));
+            if (!isValidDate(date) || (spend <= 0 && orders <= 0)) {
+                showToast('أدخل تاريخاً صحيحاً والإنفاق أو عدد الطلبات.', 'error');
+                return;
+            }
+            appState.daily = appState.daily.filter(d => d.date !== date);
+            appState.daily.push({ id: Date.now(), date, spend, orders });
+            appState.daily.sort((a, b) => b.date.localeCompare(a.date));
+            if (appState.daily.length > 366) appState.daily.length = 366;
+            document.getElementById('daySpend').value = '';
+            document.getElementById('dayOrders').value = '';
+            saveState();
+            renderDaily();
+            showToast('تم حفظ سجل اليوم.', 'success');
+        }
+
+        function deleteDay(id) {
+            appState.daily = appState.daily.filter(d => d.id !== id);
+            saveState();
+            renderDaily();
+        }
+
+        function renderDaily() {
+            const body = document.getElementById('dailyBody'), sum = document.getElementById('dailySummary');
+            if (!body) return;
+            const ts = appState.daily.reduce((a, d) => a + d.spend, 0), to = appState.daily.reduce((a, d) => a + d.orders, 0);
+            if (!appState.daily.length) {
+                sum.textContent = 'لا توجد أيام مسجلة بعد.';
+                body.innerHTML = '';
+                return;
+            }
+            const cpa = to > 0 ? ts / to : 0;
+            const bad = maxCpaNow > 0 && cpa > maxCpaNow;
+            sum.innerHTML = `<span class="${bad ? 'text-rose-600' : 'text-emerald-600'}">متوسط تكلفة الطلب الفعلية: ${to > 0 ? formatMoney(cpa) : '—'}</span> <span class="text-slate-500">(إجمالي الإنفاق ${formatMoney(ts)} / ${formatNum(to)} طلب خلال ${formatNum(appState.daily.length)} يوم)</span>${bad ? '<div class="text-rose-600 mt-1">تحذير: تكلفة الطلب الفعلية أعلى من الحد المسموح، راجع الحملة الإعلانية!</div>' : ''}`;
+            body.innerHTML = appState.daily.slice(0, 60).map(d => `<tr class="border-b border-slate-100 dark:border-slate-800"><td class="py-2">${escapeHTML(d.date)}</td><td>${formatMoney(d.spend)}</td><td>${formatNum(d.orders)} طلب</td><td class="text-center"><button type="button" data-del-day="${Number(d.id)}" aria-label="حذف" class="text-rose-500 font-black px-2">✕</button></td></tr>`).join('');
+        }
+
+        function nextPortfolioId() {
+            return appState.portfolio.reduce((m, it) => Math.max(m, it.id), 0) + 1;
+        }
+
+        function addProductToPortfolio() {
+            const name = cleanText(document.getElementById('portNewName').value, 100);
+            const cost = parseFloat(document.getElementById('portNewCost').value);
+            const price = parseFloat(document.getElementById('portNewPrice').value);
+            const qtyInput = document.getElementById('portNewQty').value;
+            const qty = qtyInput === '' ? 1 : Number(qtyInput);
+            if (!name || !Number.isFinite(cost) || !Number.isFinite(price) || cost < 0 || price <= 0 || !Number.isInteger(qty) || qty < 1) {
+                showToast('أدخل اسم المنتج وتكلفة صحيحة وسعر بيع أكبر من صفر وكمية صحيحة.', 'error');
+                return;
+            }
+            if (cost > MAX_INPUT || price > MAX_INPUT || qty > 1e9) {
+                showToast('إحدى القيم المدخلة كبيرة جداً.', 'error');
+                return;
+            }
+            appState.portfolio.push({ id: nextPortfolioId(), name: name.slice(0, 100), cost, price, qty });
+            ['portNewName', 'portNewCost', 'portNewPrice', 'portNewQty'].forEach(id => { document.getElementById(id).value = ''; });
+            saveState();
+            renderPortfolio();
+            updateProfitAllocator();
+            showToast('تمت إضافة المنتج إلى المحفظة بنجاح.', 'success');
+        }
+
+        function saveCurrentToPortfolio() {
+            const name = cleanText(appState.prodName, 100) || `منتج #${appState.portfolio.length + 1}`;
+            const price = num(appState.sellPrice);
+            const { deliveryRate } = getEffectiveCodParams();
+            if (price <= 0) {
+                showToast('أدخل سعر البيع في الحاسبة أولاً لحفظ المنتج.', 'error');
+                return;
+            }
+            if (deliveryRate === 0) {
+                showToast('نسبة الاستلام 0%: عدّل نسبة الاستلام أولاً.', 'error');
+                return;
+            }
+            const cost = lastMetrics.realUnitCost;
+            if (!(cost > 0)) {
+                showToast('أدخل تكلفة الشراء في الحاسبة أولاً لحفظ المنتج.', 'error');
+                return;
+            }
+            const qty = Math.max(1, Math.round(lastMetrics.deliveredCount || num(appState.expectedQty) || 1));
+            appState.portfolio.push({ id: nextPortfolioId(), name, cost, price, qty });
+            saveState();
+            renderPortfolio();
+            updateProfitAllocator();
+            showToast(`تم حفظ "${name}" في محفظة المنتجات!`, 'success');
+        }
+
+        function renderPortfolio() {
+            const emptyState = document.getElementById('portfolioEmptyState');
+            const tableWrapper = document.getElementById('portfolioTableWrapper');
+            const tbody = document.getElementById('portfolioTableBody');
+            const fixed = num(appState.fixedCost);
+
+            if (!appState.portfolio || appState.portfolio.length === 0) {
+                emptyState.classList.remove('hidden');
+                tableWrapper.classList.add('hidden');
+                document.getElementById('portTotalRevenue').textContent = formatMoney(0);
+                document.getElementById('portTotalNetProfit').textContent = formatMoney(0);
+                document.getElementById('portHeroProduct').textContent = 'لا يوجد منتجات بعد';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableWrapper.classList.remove('hidden');
+            let totalRev = 0, totalGrossProfit = 0, hero = null;
+            tbody.innerHTML = '';
+
+            appState.portfolio.forEach(item => {
+                const rev = item.price * item.qty;
+                const profit = (item.price - item.cost) * item.qty;
+                totalRev += rev;
+                totalGrossProfit += profit;
+                if (!hero || profit > hero.profit) hero = { name: item.name, profit };
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-3 px-3 font-extrabold text-slate-900 dark:text-white">${escapeHTML(item.name)}</td>
+                    <td class="py-3 px-3 font-semibold text-slate-600 dark:text-slate-300">${formatMoney(item.cost)}</td>
+                    <td class="py-3 px-3 font-bold text-indigo-600 dark:text-indigo-400">${formatMoney(item.price)}</td>
+                    <td class="py-3 px-3 font-bold">${formatNum(item.qty)}</td>
+                    <td class="py-3 px-3 font-black ${profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatMoney(profit)}</td>
+                    <td class="py-3 px-3 text-center">
+                        <button type="button" data-del-port="${item.id}" class="text-rose-500 hover:text-rose-700 font-black px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50">✕</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const netPortProfit = totalGrossProfit - fixed;
+            document.getElementById('portTotalRevenue').textContent = formatMoney(totalRev);
+            const netEl = document.getElementById('portTotalNetProfit');
+            netEl.textContent = formatMoney(netPortProfit);
+            netEl.className = `text-xl sm:text-2xl font-black mt-1 ${netPortProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'}`;
+            document.getElementById('portHeroProduct').textContent = hero ? `${hero.name} (${formatMoney(hero.profit)})` : 'لا يوجد';
+        }
+
+        function exportPortfolioCsv() {
+            if (!appState.portfolio.length) {
+                showToast('المحفظة فارغة، أضف منتجات أولاً.', 'error');
+                return;
+            }
+            const header = ['المنتج', 'التكلفة', 'سعر البيع', 'الكمية', 'صافي الربح'];
+            const rows = appState.portfolio.map(it => [
+                csvCell(it.name),
+                it.cost.toFixed(2),
+                it.price.toFixed(2),
+                it.qty,
+                ((it.price - it.cost) * it.qty).toFixed(2)
+            ].join(','));
+            const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `portfolio-${localDateStr()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            showToast('تم تصدير جدول المحفظة بصيغة CSV.', 'success');
+        }
+
+        function updateProfitAllocator() {
+            const fixed = num(appState.fixedCost);
+            let baseProfit = Math.max(0, lastMetrics.netProfit);
+            if (appState.portfolio && appState.portfolio.length > 0) {
+                const portGross = appState.portfolio.reduce((sum, item) => sum + ((item.price - item.cost) * item.qty), 0);
+                baseProfit = Math.max(0, portGross - fixed);
+            }
+            document.getElementById('allocTotalProfit').textContent = formatMoney(baseProfit);
+            const p1 = appState.allocStockPct, p2 = appState.allocSalaryPct, p3 = appState.allocReservePct;
+            const total = p1 + p2 + p3;
+            const divisor = Math.max(100, total);
+            document.getElementById('allocStockAmount').textContent = formatMoney(baseProfit * (p1 / divisor));
+            document.getElementById('allocSalaryAmount').textContent = formatMoney(baseProfit * (p2 / divisor));
+            document.getElementById('allocReserveAmount').textContent = formatMoney(baseProfit * (p3 / divisor));
+            document.getElementById('allocWarning').classList.toggle('hidden', Math.abs(total - 100) <= 0.01);
+        }
+
+        function loadSampleScenario() {
+            appState = {
+                ...getDefaultState(),
+                mode: 'pro',
+                storeName: 'متجر النخبة للتجارة',
+                currency: 'د.ج',
+                prodName: 'ساعة ذكية رياضية PRO',
+                buyCost: '2200',
+                packCost: '150',
+                fixedCost: '25000',
+                expectedQty: '200',
+                quantityBasis: 'incoming',
+                confirmCostBasis: 'attempt',
+                sellPrice: '4500',
+                adsCpaCost: '400',
+                deliveryRatePct: '75',
+                retourFee: '300',
+                confirmCost: '80',
+                codFeePct: '1',
+                confirmRatePct: '85',
+                bundle2Price: '8100',
+                shippingCostAbsorbed: '500',
+                bundleConversionPct: '30',
+                cfDailyOrders: '15',
+                cfPayoutDays: '12',
+                cfAvailableCash: '450000',
+                monthlyProfitGoal: '180000'
+            };
+            saveState();
+            syncInputsFromState();
+            recalculateAll();
+            showToast('تم تحميل مثال واقعي لمشروع تجارة إلكترونية!', 'success');
+        }
+
+        function clearMainCalcFields() {
+            ['prodName', 'buyCost', 'packCost', 'fixedCost', 'expectedQty', 'sellPrice',
+             'adsCpaCost', 'deliveryRatePct', 'retourFee', 'confirmCost', 'codFeePct', 'confirmRatePct'].forEach(k => {
+                appState[k] = '';
+            });
+            saveState();
+            syncInputsFromState();
+            recalculateAll();
+            document.getElementById('prodName').focus();
+            showToast('تم تفريغ حقول الحاسبة الرئيسية.');
+        }
+
+        function executeResetAll() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            appState = getDefaultState();
+            syncInputsFromState();
+            recalculateAll();
+            closeResetModal();
+            showToast('تم مسح جميع البيانات والحقول من هذا الجهاز.', 'success');
+        }
+
+        function openResetModal() {
+            const m = document.getElementById('resetConfirmModal');
+            m._prev = document.activeElement;
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.getElementById('cancelResetBtn').focus();
+        }
+        function closeResetModal() {
+            const m = document.getElementById('resetConfirmModal');
+            const wasOpen = !m.classList.contains('hidden');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            if (wasOpen && m._prev && m._prev.focus) m._prev.focus();
+        }
+
+        function buildReportHtml() {
+            const store = appState.storeName.trim() || 'مشروع تجاري';
+            const prod = appState.prodName.trim() || 'المنتج الرئيسي';
+            let dateStr;
+            try { dateStr = new Date().toLocaleDateString('ar-DZ-u-nu-latn'); } catch (e) { dateStr = new Date().toLocaleDateString(); }
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-300 pb-3">
+                        <div>
+                            <h4 class="text-lg font-black">${escapeHTML(store)}</h4>
+                            <p class="text-xs text-slate-500">تقرير الجدوى والتسعير المالي — المساعد المالي الذكي PRO</p>
+                        </div>
+                        <span class="text-xs font-bold text-slate-500">التاريخ: ${dateStr}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span class="text-slate-400 block">المنتج المحلل:</span><strong class="text-sm">${escapeHTML(prod)}</strong></div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span class="text-slate-400 block">سعر البيع المعتمد:</span><strong class="text-sm">${formatMoney(num(appState.sellPrice))}</strong></div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span class="text-slate-400 block">التكلفة الحقيقية للقطعة:</span><strong class="text-sm">${formatMoney(lastMetrics.realUnitCost)}</strong></div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span class="text-slate-400 block">صافي الربح الشهري المتوقع:</span><strong class="text-sm ${lastMetrics.netProfit < 0 ? 'text-rose-600' : 'text-emerald-600'}">${formatMoney(lastMetrics.netProfit)}</strong></div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span class="text-slate-400 block">ربح القطعة / الهامش:</span><strong class="text-sm">${formatMoney(lastMetrics.unitProfit)} (${lastMetrics.marginPct.toFixed(1)}%)</strong></div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span class="text-slate-400 block">نقطة التعادل:</span><strong class="text-sm">${document.getElementById('kpiBreakEven').textContent}</strong></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openReportModal() {
+            document.getElementById('reportPreviewContent').innerHTML = buildReportHtml();
+            const m = document.getElementById('reportModal');
+            m._prev = document.activeElement;
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.getElementById('closeReportBtn').focus();
+        }
+        function closeReportModal() {
+            const m = document.getElementById('reportModal');
+            const wasOpen = !m.classList.contains('hidden');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            if (wasOpen && m._prev && m._prev.focus) m._prev.focus();
+        }
+        function printExecutiveReport() {
+            document.getElementById('printReportArea').innerHTML = buildReportHtml();
+            closeReportModal();
+            const root = document.documentElement;
+            const wasDark = root.classList.contains('dark');
+            if (wasDark) root.classList.remove('dark');
+            window.addEventListener('afterprint', () => { if (wasDark) root.classList.add('dark'); }, { once: true });
+            window.print();
+        }
+        async function copyReportSummary() {
+            const store = appState.storeName.trim() || 'متجري';
+            const prod = appState.prodName.trim() || 'المنتج';
+            const text = `التقرير المالي - ${store}\n• المنتج: ${prod}\n• سعر البيع: ${formatMoney(num(appState.sellPrice))}\n• التكلفة الحقيقية: ${formatMoney(lastMetrics.realUnitCost)}\n• ربح القطعة: ${formatMoney(lastMetrics.unitProfit)}\n• صافي الربح الشهري: ${formatMoney(lastMetrics.netProfit)}`;
+            let ok = false;
+            try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+            if (!ok) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    ok = document.execCommand('copy'); ta.remove();
+                } catch (e) {}
+            }
+            showToast(ok ? 'تم نسخ ملخص التقرير المالي!' : 'تعذّر النسخ تلقائياً.', ok ? 'success' : 'error');
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify({ app: STORAGE_KEY, exportedAt: new Date().toISOString(), data: appState }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `smart-profit-backup-${localDateStr()}.json`;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            showToast('تم إنشاء النسخة الاحتياطية.', 'success');
+        }
+        function importBackup(file) {
+            if (!file || file.size > 5 * 1024 * 1024) { showToast('الملف غير صالح أو كبير جداً.', 'error'); return; }
+            const fr = new FileReader();
+            fr.onerror = () => showToast('تعذّرت قراءة الملف.', 'error');
+            fr.onload = () => {
+                try {
+                    const parsed = JSON.parse(fr.result);
+                    if (!isPlainObject(parsed) || parsed.app !== STORAGE_KEY || !isPlainObject(parsed.data)) throw new Error('bad');
+                    appState = sanitizeState(parsed.data);
+                    saveState();
+                    syncInputsFromState();
+                    recalculateAll();
+                    showToast('تم استرجاع النسخة الاحتياطية.', 'success');
+                } catch (e) { showToast('هذا الملف ليس نسخة احتياطية صالحة.', 'error'); }
+            };
+            fr.readAsText(file);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => { p.classList.toggle('hidden', p.id !== `tab-${tabName}`); });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.setAttribute('aria-current', active ? 'page' : 'false');
+                btn.className = active
+                    ? 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition whitespace-nowrap'
+                    : 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition whitespace-nowrap';
+            });
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.setAttribute('aria-current', active ? 'page' : 'false');
+                btn.className = active
+                    ? 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-extrabold text-[10px]'
+                    : 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px]';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedTheme = localStorage.getItem('smart_profit_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
+            } catch (e) {}
+
+            loadState();
+            syncInputsFromState();
+            recalculateAll();
+
+            const liveInputs = [
+                'storeNameInput', 'currencySelect', 'prodName', 'buyCost', 'packCost', 'fixedCost',
+                'expectedQty', 'quantityBasis', 'confirmCostBasis', 'sellPrice', 'adsCpaCost', 'deliveryRatePct', 'retourFee',
+                'confirmCost', 'codFeePct', 'confirmRatePct', 'bundle2Price', 'shippingCostAbsorbed',
+                'bundleConversionPct', 'cfDailyOrders', 'cfStockTiming', 'cfStockCoverageDays', 'cfPayoutDays', 'cfAvailableCash',
+                'discountSlider', 'monthlyProfitGoal', 'allocStockPct', 'allocSalaryPct', 'allocReservePct'
+            ];
+            liveInputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', () => { readInputsToState(); recalculateAll(); });
+                el.addEventListener('change', () => { clampNumericInput(el); readInputsToState(); recalculateAll(); });
+            });
+
+            document.querySelectorAll('[data-tab]').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+            document.querySelectorAll('.suggest-margin-btn').forEach(btn => {
+                btn.addEventListener('click', () => applySuggestedMargin(Number(btn.dataset.margin)));
+            });
+
+            document.getElementById('modeQuickBtn').addEventListener('click', () => setMode('quick'));
+            document.getElementById('modeProBtn').addEventListener('click', () => setMode('pro'));
+            document.getElementById('clearMainCalcBtn').addEventListener('click', clearMainCalcFields);
+            document.getElementById('saveToPortfolioBtn').addEventListener('click', saveCurrentToPortfolio);
+            document.getElementById('addPortfolioBtn').addEventListener('click', addProductToPortfolio);
+            document.getElementById('exportCsvBtn').addEventListener('click', exportPortfolioCsv);
+            document.getElementById('clearPortfolioBtn').addEventListener('click', () => {
+                appState.portfolio = []; saveState(); renderPortfolio(); updateProfitAllocator();
+                showToast('تم تفريغ محفظة المنتجات بالكامل.');
+            });
+
+            document.getElementById('portfolioTableBody').addEventListener('click', e => {
+                const btn = e.target.closest('[data-del-port]');
+                if (!btn) return;
+                const id = Number(btn.dataset.delPort);
+                appState.portfolio = appState.portfolio.filter(it => it.id !== id);
+                saveState(); renderPortfolio(); updateProfitAllocator();
+                showToast('تم حذف المنتج من المحفظة.');
+            });
+
+            document.getElementById('addDayBtn').addEventListener('click', addDay);
+            document.getElementById('dailyBody').addEventListener('click', e => {
+                const btn = e.target.closest('[data-del-day]');
+                if (btn) deleteDay(Number(btn.dataset.delDay));
+            });
+
+            document.getElementById('loadSampleBtn').addEventListener('click', loadSampleScenario);
+            document.getElementById('loadSampleBtnMobile').addEventListener('click', loadSampleScenario);
+            document.getElementById('exportBackupBtn').addEventListener('click', exportBackup);
+            document.getElementById('exportBackupBtnMobile').addEventListener('click', exportBackup);
+            document.getElementById('importBackupBtn').addEventListener('click', () => document.getElementById('backupFile').click());
+            document.getElementById('importBackupBtnMobile').addEventListener('click', () => document.getElementById('backupFile').click());
+            document.getElementById('backupFile').addEventListener('change', ev => { importBackup(ev.target.files[0]); ev.target.value = ''; });
+
+            document.getElementById('openReportBtn').addEventListener('click', openReportModal);
+            document.getElementById('closeReportBtn').addEventListener('click', closeReportModal);
+            document.getElementById('printReportBtn').addEventListener('click', printExecutiveReport);
+            document.getElementById('copyReportBtn').addEventListener('click', copyReportSummary);
+
+            document.getElementById('openResetModalBtn').addEventListener('click', openResetModal);
+            document.getElementById('confirmResetBtn').addEventListener('click', executeResetAll);
+            document.getElementById('cancelResetBtn').addEventListener('click', closeResetModal);
+
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                try { localStorage.setItem('smart_profit_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+            });
+
+            document.getElementById('dayDate').value = localDateStr();
+            document.addEventListener('keydown', ev => {
+                if (ev.key === 'Escape') { closeReportModal(); closeResetModal(); }
+            });
+            [['reportModal', closeReportModal], ['resetConfirmModal', closeResetModal]].forEach(([id, closer]) => {
+                document.getElementById(id).addEventListener('click', ev => { if (ev.target.id === id) closer(); });
+            });
+        });
+    </script>
+</body>
+</html>
